@@ -1,0 +1,79 @@
+﻿@import "tailwindcss";
+:root{--forest:#00370f;--cream:#fff9e9;--lime:#aff000;--nav:76px;font:650 17px/1.45 'Nunito Variable',sans-serif;color:var(--forest);background:var(--cream)}
+header,footer{background:var(--forest);color:var(--cream)}
+header{position:fixed;inset:0 0 auto;z-index:10}
+nav,.bag,.cta,.qty,.row{display:flex;align-items:center}
+nav{padding:0 5vw;height:var(--nav);gap:3vw;font-weight:800}
+
+nav a:hover,footer a:hover{color:var(--lime)}
+.bag{gap:8px}
+.bag b,.cta{background:var(--lime);color:var(--forest);border-radius:100px}
+.bag b{min-width:25px;text-align:center}
+button,a{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+.cta{width:fit-content;justify-content:center;padding:.87em 1.7em;font-weight:900;gap:20px;transition:.25s}
+.cta:hover{color:var(--cream);background:var(--forest);transform:translateY(-3px)}
+.stage{position:fixed;inset:0;pointer-events:none;overflow:hidden;--size:min(32vw,43svh);background:radial-gradient(ellipse at 76% 30%,#ffe8d8,transparent 54%),var(--cream)}
+main,footer{position:relative}
+main.page{padding-bottom:28svh}
+.detail>div:last-child{background:#fff9e9ec;padding:2rem;border-radius:24px}
+.story section{height:88svh}
+.story section:last-child{height:100svh}
+
+#root{position:relative}
+.story h2,.story p,#menu h2,small,.intro h1,.intro p{text-shadow:0 0 10px var(--cream),0 0 18px var(--cream)}
+.fruit{animation:drift 4s infinite alternate ease-in-out}
+.fruit:nth-child(3n){animation-delay:-2s}
+@keyframes drift{to{margin-top:-6px}}
+.scene{position:absolute;inset:var(--nav) 0 0}
+.glass{position:absolute;width:var(--size);left:50%;translate:-50%;bottom:4%;aspect-ratio:841/385;mix-blend-mode:multiply;filter:drop-shadow(0 16px 11px #52421228)}
+.front{background:url(/glass.png) center/contain;clip-path:polygon(0 14%,10% 21%,30% 25%,50% 26%,70% 25%,90% 21%,100% 14%,100% 100%,0 100%);opacity:.37;mix-blend-mode:normal;filter:none}
+.fruit{position:absolute;filter:drop-shadow(3px 10px 8px #482a041a)}
+section{position:relative;height:100svh;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--nav) 0 31svh;gap:2.4svh}
+small{text-transform:uppercase;font-size:clamp(.65rem,1vw,.85rem);letter-spacing:.16em;font-weight:900}
+h1,h2,h3,.feature{font-weight:1000;line-height:.89;letter-spacing:-.065em;text-wrap:balance}
+h1{font-size:min(9vw,12.6svh)}
+h1 span{color:#8cc800}
+section h2{font-size:min(8vw,11svh)}
+section p{max-width:min(35vw,390px);font-size:1.1rem}
+.feature{font-size:min(4vw,6svh)}
+.feature:hover,article strong:hover{color:#507200}
+.page{padding:calc(var(--nav) + 6svh) 5vw 8vh;max-width:830px;margin:auto}
+.wide{max-width:1420px}
+.page h2{font-size:clamp(2.7rem,5vw,5rem);margin:.25em 0 .65em}
+h3{font-size:1.65rem;margin:1em 0 .6em;letter-spacing:-.04em}
+.page p{margin:1em 0}
+article a>div,.detail>div:first-child{border-radius:24px;padding:10%}
+article img,.detail img{width:100%;filter:drop-shadow(0 15px 10px #61320d33);transition:transform .45s}
+article:hover img{transform:rotate(8deg) scale(1.05)}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.qty{display:inline-flex;border:1px solid;gap:12px;border-radius:40px}
+.qty button{padding:6px 12px}
+.row{gap:3%;border-bottom:1px solid #00370f40;padding:18px 0}
+form,label{display:grid;gap:8px}
+form{margin:2rem 0;gap:18px}
+input,textarea{background:white;border:1px solid #00370f77;border-radius:10px;padding:12px;width:100%}
+ol{margin:20px 0}
+li{padding:9px 16px;border-left:5px solid #dadac9;color:#666}
+.done{border-color:#98d000;color:var(--forest);font-weight:900}
+li[aria-current]{background:#e3f7ac}
+@media(max-width:760px){
+:root{--nav:64px;font-size:15px}
+nav{padding:0 4vw;font-size:13px;gap:3.5vw}
+nav img{width:24vw}
+.bag{gap:4px}.bag svg{display:none}
+.stage{--size:min(58vw,33svh)}
+section{padding-bottom:26svh}
+section p{max-width:58vw;font-size:1rem}
+h1{font-size:min(13vw,10svh)}
+section h2{font-size:11vw}
+.feature{font-size:6.8vw}
+.detail{grid-template-columns:1fr}
+.row img{width:42px}
+.qty{gap:5px}
+}
+@media(max-height:550px){:root{--nav:48px}section{font-size:.8rem}section p{font-size:.85rem}.cta{padding:.6em 1.2em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+nav img{max-height:42px;object-fit:contain}
+

@@ -1,0 +1,15 @@
+﻿.siteFooter{padding:clamp(48px,5vw,84px) 7vw 24px;isolation:isolate}
+.siteFooter::before{content:"";position:absolute;bottom:calc(100% - 1px);inset-inline:0;height:18px;background:radial-gradient(ellipse 36px 18px at 50% 100%,var(--forest) 98%,transparent 100%) 0 0/72px 18px repeat-x}
+.footerGrid{display:grid;grid-template-columns:1.15fr 1.1fr 1.1fr .7fr;gap:4vw}
+.footerGrid>div,.footerGrid address{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;overflow-wrap:anywhere;font-style:normal}
+.footerGrid h2{font-size:1.25rem;letter-spacing:-.03em;line-height:1.2;color:var(--lime);margin-bottom:9px}
+.footerGrid p{color:#e0e9d9;line-height:1.55;white-space:pre-line}
+.footerLogo{margin:-7px 0 6px -4px}
+.siteFooter button:hover,.siteFooter .directions{color:var(--lime)}
+.footerBase{margin-top:42px;padding-top:18px;border-top:1px solid #fff9e944;display:flex;align-items:center;justify-content:space-between;font-size:.9rem}
+.footerBase button span{margin-left:8px;display:inline-grid;place-items:center;background:var(--lime);color:var(--forest);width:36px;height:36px;border-radius:50%;font-size:1.35rem}
+@media(max-width:850px){
+ .footerGrid{grid-template-columns:1fr 1fr;gap:32px 6vw}
+ .footerLogo img{max-width:100%}
+}
+@media(max-width:360px){.footerGrid{grid-template-columns:1fr}}
